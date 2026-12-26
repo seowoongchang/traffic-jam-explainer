@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Four interactive demos explore how traffic jams start and how road design affects them.">
+  <title>How do traffic jams happen with nothing in the way?</title>
+  <link rel="stylesheet" href='./style.css'>
+  <script src="./carousel.js" defer></script>
+  <script src="./traffic.js" defer></script>
+  <script src='./junction.js' defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <h1>How do traffic jams happen with nothing in the way?</h1>
+      <p class="hero-credit">by Seowoong Chang, Cedar Park High School, Class of 2029</p>
+      <p class="hero-credit">Explorables 2027 Challenge</p>
+    </div>
+    <a class="hero-next" href="#intro" aria-label="Scroll to the introduction">
+      <span aria-hidden="true"></span>
+    </a>
+  </header>
+
+  <main class="wrap">
+    <div class="intro" id="intro" tabindex="-1">
+      <p>You're sitting in your car and the traffic comes to a stop. After a minute, everyone is moving again. There's no crash and no lane closure. What caused the jam in the first place?</p>
+      <figure class="intro-photo" aria-label="Traffic photos" aria-roledescription="carousel">
+        <div class="carousel-row">
+          <img class="carousel-preview carousel-preview-before" alt="">
+          <button class="carousel-arrow carousel-previous" type="button" aria-label="Previous photo"></button>
+          <img class="carousel-current" src="./assets/traffic-congestion.png" width="2176" height="1224" alt="An overhead view of headlights and brake lights on a congested highway at night.">
+          <button class="carousel-arrow carousel-next" type="button" aria-label="Next photo"></button>
+          <img class="carousel-preview carousel-preview-after" alt="">
+        </div>
+        <figcaption>Image from <a href="https://www.geotab.com/CMS-Media-production/Blog/NA/_2018/July/traffic_congestion/blog-traffic-congestion-hero@2x.jpg">Geotab</a></figcaption>
+        <span class="carousel-status" aria-live="polite"></span>
+      </figure>
+      <nav aria-label="Jump to a demo">
+        <a href="#braking">Braking</a>
+        <a href="#spacing">Spacing</a>
+        <a href="#signals">Traffic lights</a>
+        <a href="#solution">Cloverleaf</a>
+      </nav>
+    </div>
+
+    <section id="braking" tabindex="-1">
+      <h2>One car taps the brakes</h2>
+      <p>Every car is moving at the same speed. Try slowing down the blue cars to see what happens to the others. You'll notice that the other drivers react later and that causes the gap to get so small that the next driver has to brake even harder</p>
+      <figure class="demo">
+        <canvas id="wave-view" width="760" height="300" role="img" aria-label="Cars driving clockwise around a loop. Blue marks the car you can slow. Red marks cars that are braking."></canvas>
+        <div class="panel">
+          <div class="controls">
+            <button class="primary" id="brake" type="button">Slow the blue car</button>
+            <button id="wave-pause" type="button">Pause</button>
+            <button id="wave-reset" type="button">Reset</button>
+          </div>
+          <p class="readout" id="wave-readout">Driving normally</p>
+        </div>
+      </figure>
+      <p>This is called a <strong>breaking wave</strong>. It moves backwards from the driver to the other drivers when the car moves forward. On a closed loop, researchers found out that this happens on a road with no bottleneck. <a href="https://doi.org/10.1088/1367-2630/10/3/033001">Read the ring-road experiment</a>.</p>
+    </section>
+
+    <section id="spacing">
+      <h2>Different gaps with same cars</h2>
+      <p>Shown below, both loops have the same number of cars. The first loop starts with even gaps. You can use a slider to make the cars come together closer on the adjustable loop. Then give both loops the same slowdown.</p>
+      <figure class="demo">
+        <div class="comparison">
+          <div>
+            <h3>Even gaps</h3>
+            <canvas id="even-view" width="480" height="225" role="img" aria-label="Loop with evenly spaced cars at the start."></canvas>
+            <p class="readout" id="even-readout">No cars have slowed yet.</p>
+          </div>
+          <div>
+            <h3>Adjustable gaps</h3>
+            <canvas id="uneven-view" width="480" height="225" role="img" aria-label="Loop with adjustable starting gaps between cars."></canvas>
+            <p class="readout" id="uneven-readout">No cars have slowed yet.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="slider">
+            <label for="gaps">Unevenness of starting gaps</label>
+            <output id="gaps-value" for="gaps">75%</output>
+            <input id="gaps" type="range" min="0" max="100" step="5" value="75" />
+          </div>
+          <div class="controls">
+            <button class="primary" id="compare" type="button">Start both loops</button>
+            <button id="spacing-stop" type="button" disabled>Stop</button>
+            <button id="spacing-reset" type="button">Reset</button>
+          </div>
+        </div>
+      </figure>
+      <p>A short gap leaves less room to move while the car ahead slows down. Lots of short gaps in a row can turn a small speed change into a bigger slowdown.</p>
+    </section>
+
+    <section id="signals">
+      <h2>Red lights make it worse</h2>
+      <p>Cars arrive at the same time in this example. When the light is red, they stack up. When the lights are green, the car pulls away and the rest follow one by one.</p>
+      <figure class="demo">
+        <canvas id="signal-view" width="760" height="240" role="img" aria-label="Single lane with a traffic signal and cars traveling left to right."></canvas>
+        <div class="panel">
+          <div class="slider">
+            <label for="green-time">Green time per 16-second cycle</label>
+            <output id="green-value" for="green-time">6 seconds</output>
+            <input id="green-time" type="range" min="3" max="13" value="6">
+          </div>
+          <div class="controls">
+            <button id="signal-pause" type="button">Pause</button>
+            <button id="signal-reset" type="button">Reset</button>
+          </div>
+          <p class="readout" id="signal-readout">Red · 0 waiting · 0 through</p>
+        </div>
+      </figure>
+      <p>If the green light ends before the cars pass, some cars have to wait another cycle. This traffic light can be the bottleneck and the line it releases can send waves of cars braking down the road.</p>
+    </section>
+
+    <section id="solution">
+      <h2>Clovers aren't just for luck...</h2>
+      <p>This is called a <strong>cloverleaf interchange</strong>, and it kind of looks like the Command key on MacBooks. One road is on a bridge so the other traffic can cross at the same time. Four ramps let drivers turn onto the other road.</p>
+      <figure class="demo">
+        <canvas id="clover-view" width="640" height="400" role="img" aria-label="Four-loop interchange with a bridge carrying the horizontal road over the vertical road. Blue cars take loop ramps."></canvas>
+        <div class="panel">
+          <div class="slider">
+            <label for="junction-demand">Arrivals per minute on each approach</label>
+            <output id="junction-demand-value" for="junction-demand">24</output>
+            <input id="junction-demand" type="range" min="8" max="40" step="4" value="24">
+          </div>
+          <div class="controls">
+            <button class="primary" id="junction-run" type="button">Start traffic</button>
+            <button id="junction-reset" type="button">Reset</button>
+          </div>
+          <p class="readout" id="clover-readout">0 waiting · 0 through</p>
+          <p class="readout" id="junction-time">Time 0s</p>
+        </div>
+      </figure>
+      <p>Separating the roads lets cars cross without taking turns at a traffic light. A trade-off is that you need to invest in ramps and leave room for cars to merge. In a real cloverleaf, drivers joining and leaving can cross paths in what's called a <strong>weaving section</strong>. This can still cause cars to back up, but the cloverleaf can reduce slowdowns from waiting at a light. <a href="https://highways.fhwa.dot.gov/field-offices/missouri/interchange-design-promptlist">Read the FHWA design guide</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>made and hand-drawn with <span class="footer-heart" role="img" aria-label="love">♥</span> by Seowoong Chang.</p>
+  </footer>
+</body>
+</html>
