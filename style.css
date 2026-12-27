@@ -1,11 +1,9 @@
-@font-face {
-  font-family: 'Comic Sans';
-  font-display: swap;
-}
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
 
 :root {
+  --comic: 'Comic Sans MS', 'Comic Sans', 'Comic Neue', 'Chalkboard SE', cursive;
   color-scheme: light;
-  font-family: system-ui, sans-serif;
+  font-family: var(--comic);
   color: #302822;
   background: #f6f0e6;
   --cover: #f0e5d4;
@@ -15,7 +13,7 @@
   --accent: #8b4936;
   --accent-dark: #6d3627;
 }
-- { box-sizing: border-box; }
+* { box-sizing: border-box; }
 body { margin: 0; }
 .wrap { width: min(100% - 2rem, 49rem); margin-inline: auto; }
 
@@ -33,7 +31,7 @@ body { margin: 0; }
 }
 .hero-content {
   grid-row: 2;
-  font-family: 'Architects Daughter', "Chalkboard SE", system-ui, sans-serif;
+  font-family: var(--comic);
 }
 .hero h1 {
   max-inline-size: 11.5em;
@@ -123,7 +121,7 @@ body { margin: 0; }
 h2, h3, p { margin-top: 0; }
 h2 {
   margin-bottom: .85rem;
-  font: 400 clamp(1.85rem, 5vw, 2.75rem) / 1.12 Georgia, serif;
+  font: 400 clamp(1.85rem, 5vw, 2.75rem) / 1.12 var(--comic);
   letter-spacing: -.025em;
   text-wrap: balance;
 }
@@ -172,6 +170,7 @@ section > :last-child { margin-bottom: 0; }
 }
 canvas { display: block; width: 100%; height: auto; background: var(--diagram); }
 .panel { padding: .95rem; }
+button, input, select, textarea { font-family: var(--comic); }
 button {
   min-height: 2.75rem;
   padding: .45rem .85rem;
