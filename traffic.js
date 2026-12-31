@@ -11,6 +11,9 @@ const speed = 44;
 const reactionSteps = 40;
 const carScale = 2.175;
 const carHeightRatio = 0.56;
+const roadColor = '#3d5045';
+const roadMarkColor = '#a8bcac';
+const diagramTextColor = '#213329';
 
 function loadCarImage(filename) {
   const art = new Image();
@@ -200,7 +203,7 @@ function drawCar(ctx, x, y, angle, baseWidth, opts) {
     ctx.beginPath();
     ctx.roundRect(-width / 2, -height / 2, width, height, 3);
     ctx.fill();
-    ctx.fillStyle = '#302b27';
+    ctx.fillStyle = diagramTextColor;
     ctx.fillRect(width * 0.05, -height * 0.33, width * 0.16, height * 0.66);
   }
   ctx.restore();
@@ -223,18 +226,18 @@ function drawLoop(track, loop) {
   ctx.clearRect(0, 0, width, height);
   ctx.beginPath();
   ctx.roundRect(cx - straight / 2 - radius, cy - radius, straight + radius * 2, radius * 2, radius);
-  ctx.strokeStyle = '#4b443e';
+  ctx.strokeStyle = roadColor;
   ctx.lineWidth = roadWidth;
   ctx.stroke();
   ctx.setLineDash([5, 11]);
-  ctx.strokeStyle = '#a3988c';
+  ctx.strokeStyle = roadMarkColor;
   ctx.lineWidth = 1;
   ctx.stroke();
   ctx.setLineDash([]);
 
-  ctx.fillStyle = '#453a31';
+  ctx.fillStyle = diagramTextColor;
   ctx.textAlign = 'center';
-  ctx.font = '600 20px system-ui';
+  ctx.font = '600 20px Arial';
   ctx.fillText('Clockwise traffic', cx, cy + 7);
 
   loop.cars.forEach((car, index) => {
@@ -274,28 +277,28 @@ function drawSignal() {
   const green = signal.phase(Number(greenInput.value)).green;
 
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = '#4b443e';
+  ctx.fillStyle = roadColor;
   ctx.fillRect(0, center - 32, width, 64);
-  ctx.fillStyle = '#a3988c';
+  ctx.fillStyle = roadMarkColor;
   ctx.fillRect(0, center - 26, width, 1);
   ctx.fillRect(0, center + 25, width, 1);
   ctx.fillStyle = '#fff';
   ctx.fillRect(stopLine, center - 25, 4, 50);
-  ctx.fillStyle = '#302b27';
+  ctx.fillStyle = diagramTextColor;
   ctx.fillRect(stopLine, 65, 4, 35);
   ctx.beginPath();
   ctx.roundRect(stopLine - 31, 31, 66, 36, 7);
   ctx.fill();
   const bulbs = [[-14, !green, '#ff716a'], [16, green, '#83e3a5']];
   for (const [offset, active, color] of bulbs) {
-    ctx.fillStyle = active ? color : '#61584f';
+    ctx.fillStyle = active ? color : roadColor;
     ctx.beginPath();
     ctx.arc(stopLine + offset, 49, 10, 0, Math.PI * 2);
     ctx.fill();
   }
   signal.cars.forEach((car) => drawCar(ctx, car.position, center, 0, signalCarWidth, {braking: car.speed < 20}));
-  ctx.font = '600 20px system-ui';
-  ctx.fillStyle = '#453a31';
+  ctx.font = '600 20px Arial';
+  ctx.fillStyle = diagramTextColor;
   ctx.fillText('Cars enter', 23, 202);
   ctx.textAlign = 'right';
   ctx.fillText('Cars exit', width - 23, 202);

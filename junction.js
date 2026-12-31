@@ -12,7 +12,6 @@ const carHalfLength = carWidth * carScale / 2;
 const junctionGate = -172;
 const queueGap = carHalfLength * 2 + 3;
 const approachSpeed = 80;
-const roadColor = '#4b443e';
 const turns = ['straight', 'left', 'straight', 'right', 'left', 'straight'];
 
 function rotateJunctionPoint(x, y, approach) {
@@ -204,7 +203,7 @@ function drawJunction(canvas, junction) {
   ctx.fillStyle = roadColor;
   ctx.fillRect(-roadHalfWidth, -verticalEdge, 2 * roadHalfWidth, canvas.height);
   ctx.fillRect(-horizontalEdge, -roadHalfWidth, canvas.width, 2 * roadHalfWidth);
-  ctx.strokeStyle = '#a3988c';
+  ctx.strokeStyle = roadMarkColor;
   ctx.lineWidth = 1;
   ctx.setLineDash([5, 7]);
   ctx.beginPath();
@@ -232,9 +231,9 @@ function drawJunction(canvas, junction) {
   });
   const belowBridge = (car) => car.bridgeAxis === 'vertical';
   cars.filter(belowBridge).forEach(paintCar);
-  ctx.fillStyle = '#b8aa9b';
+  ctx.fillStyle = '#9aac9d';
   ctx.fillRect(-roadHalfWidth - 3, -roadHalfWidth, 2 * roadHalfWidth + 6, 2 * roadHalfWidth);
-  ctx.fillStyle = '#665c53';
+  ctx.fillStyle = '#50675a';
   ctx.fillRect(-roadHalfWidth - 3, -roadHalfWidth + 4, 2 * roadHalfWidth + 6, 2 * roadHalfWidth - 8);
   cars.filter((car) => !belowBridge(car)).forEach(paintCar);
   ctx.restore();
